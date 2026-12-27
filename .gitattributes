@@ -1,0 +1,2 @@
+# Preserve the final blank line of this byte-pinned upstream AIDL file.
+third_party/aosp-16-qpr2/android/gui/ISystemContentPriorityConstants.aidl whitespace=-blank-at-eof

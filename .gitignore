@@ -1,0 +1,41 @@
+# Local builds, device libraries and cached Android sources. Only the
+# hashes used to verify the device libraries belong in the repository.
+/build/*
+!/build/full-lib/
+/build/full-lib/*
+!/build/full-lib/SHA256SUMS
+/cache/
+/target/
+
+# Raw captures and reports from manual device runs.
+/compat.json
+/binder.json
+/data/local/tmp/
+*.log
+*.trace
+/*.png
+/docs/evidence/*.png
+/docs/evidence/*.zip
+
+# Older probe builds wrote next to the sources.
+/probes/**/*.png
+/probes/**/*.json
+/probes/**/*.o
+/probes/**/*.so
+/probes/binder_probe
+/probes/fps_resolve
+/probes/fps-overlay-compat
+/probes/m1c_input
+/probes/minimal_surface
+/probes/stageA_effect
+/probes/stageB_blast
+/probes/stageB_setbuffer
+
+# Local tools and temporary files.
+/.codex-attachments/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.swp
+*.tmp
+.DS_Store

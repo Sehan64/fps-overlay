@@ -1,0 +1,10 @@
+# Public NDK stubs only. Platform C++ is linked separately.
+[target.aarch64-linux-android]
+linker = "scripts/cc-ndk.sh"
+
+# Offline vendored crates (fontdue decision 2026-12-21).
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"

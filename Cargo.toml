@@ -1,0 +1,29 @@
+[package]
+name = "fps-overlay"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+# Deps: fontdue only (vendored, offline). Binder access goes through
+# plain FFI to libbinder_ndk (proven by probes/binder_probe.c) instead of
+# the android-binder crate + generated AIDL plumbing. Platform C++ needs
+# are isolated in shim/fps_shim.cpp via its C ABI.
+
+[[bin]]
+name = "fps-overlay"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2
+# Panics must never unwind through C frames (binder callbacks/shim call
+# back into Rust on binder threads; unwinding across C is UB). Abort:
+# logger records, process exits, SurfaceFlinger cleans up (M1f-proven).
+panic = "abort"
+
+[features]
+default = ["graphics"]
+graphics = ["dep:fontdue"]
+
+[dependencies]
+fontdue = { version = "0.9.5", optional = true }
+libc = "0.2"
